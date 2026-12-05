@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+r<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -41,3 +41,125 @@ nav {
 </style>
 </head>
 <body>
+<style>
+main {
+  padding: 10px 5%;
+}
+.hero-panel, .chat, .card {
+  background: #081930;
+  border: 1px solid #38bdf8;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 42px;
+  color: #7dd3fc;
+}
+.sub {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.searchbar, .ask {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+input {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #38bdf8;
+  background: #020617;
+  color: white;
+}
+button {
+  background: #38bdf8;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 900;
+}
+.bubble {
+  padding: 14px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.user {
+  background: #e5edf7;
+  color: #0f172a;
+}
+.ai {
+  background: #2f6fd0;
+}
+.cards {
+  padding: 0 5%;
+}
+.card {
+  text-align: center;
+}
+.updates {
+  margin: 0 5% 20px;
+  padding: 16px;
+  border: 1px solid #38bdf8;
+  border-radius: 14px;
+  text-align: center;
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  place-items: center;
+}
+.login-box {
+  background: #031124;
+  border: 1px solid #38bdf8;
+  border-radius: 20px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+</style>
+
+<header>
+  <div class="big-m">M</div>
+  <nav>
+    <button class="login-btn" onclick="openLogin()">Login</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-panel">
+    <h1>Welcome to MARVEL</h1>
+    <p class="sub">MARVEL is your place to ask questions, search for answers, and learn about anything you want to know.</p>
+    <div class="searchbar">
+      <input id="searchBox" placeholder="Search MARVEL...">
+      <button onclick="searchMarvel()">Search</button>
+    </div>
+  </section>
+
+  <section class="chat" id="chat">
+    <h2>M • MARVEL AI</h2>
+    <div class="bubble user">What can MARVEL help me with?</div>
+    <div class="bubble ai">Ask questions, search for details, and learn step by step.</div>
+    <div class="ask">
+      <input id="q" placeholder="Ask MARVEL anything...">
+      <button onclick="ask()">Send</button>
+    </div>
+    <div class="bubble ai" id="ans" style="display:none"></div>
+  </section>
+</main>
+
+<section class="cards">
+  <div class="card"><h3>Ask AI</h3><p>Ask any question and get a clear answer</p></div>
+  <div class="card"><h3>Search</h3><p>Search for more details on any topic</p></div>
+  <div class="card"><h3>Learn</h3><p>Read and understand things step by step</p></div>
+  <div class="card"><h3>Download</h3><p>Save useful information you find</p></div>
+</section>
+
+<div class="updates">
+  <strong>Updates:</strong> Latest announcements from MARVEL will appear here.
+  </div>
