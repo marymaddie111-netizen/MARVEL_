@@ -163,3 +163,50 @@ button {
 <div class="updates">
   <strong>Updates:</strong> Latest announcements from MARVEL will appear here.
   </div>
+<footer style="text-align:center; padding:18px;">
+  MARVEL • Privacy • Terms • Help
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="login-box">
+    <h2>MARVEL Login</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Enter MARVEL</button>
+    <button onclick="closeLogin()">Close</button>
+    <p id="loginMsg"></p>
+  </div>
+</div>
+
+<script>
+function openLogin() {
+  document.getElementById('loginModal').style.display = 'grid';
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').style.display = 'none';
+}
+
+function login() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  document.getElementById('loginMsg').textContent =
+    (u && p) ? 'Welcome back, ' + u : 'Please enter your username and password.';
+}
+
+function ask() {
+  const q = document.getElementById('q').value.trim();
+  const a = document.getElementById('ans');
+  a.style.display = 'block';
+  a.textContent = q ? 'MARVEL received: ' + q : 'Please type a question first.';
+}
+
+function searchMarvel() {
+  const s = document.getElementById('searchBox').value.trim();
+  const a = document.getElementById('ans');
+  a.style.display = 'block';
+  a.textContent = s ? 'MARVEL is searching for: ' + s : 'Type something to search first.';
+}
+</script>
+</body>
+</html>
